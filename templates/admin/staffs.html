@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Staff Members</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Approve</th>
+            <th>Blacklist</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for staff in staffs %}
+        <tr>
+            <td>{{ staff.id }}</td>
+            <td>{{ staff.name }}</td>
+            <td>{{ staff.email }}</td>
+            <td>{{ staff.status }}</td>
+
+            <td>
+                <a href="/approve_staff/{{ staff.id }}"
+                   class="btn btn-success btn-sm">
+                    Approve
+                </a>
+            </td>
+            <td>
+                {% if staff.status == "Blacklisted" %}
+                    <a href="/unblacklist/{{ staff.id }}"
+                       class="btn btn-success btn-sm">
+                        Unblacklist
+                    </a>
+                {% else %}
+                    <a href="/blacklist/{{ staff.id }}"
+                       class="btn btn-danger btn-sm">
+                        Blacklist
+                    </a>
+                {% endif %}
+            </td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}

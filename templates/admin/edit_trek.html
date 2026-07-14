@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Edit Trek</h2>
+
+<form method="POST">
+
+    <input
+        class="form-control mb-3"
+        type="text"
+        name="name"
+        value="{{ trek.name }}"
+    >
+
+    <input
+        class="form-control mb-3"
+        type="text"
+        name="location"
+        value="{{ trek.location }}"
+    >
+
+    <select
+        class="form-select mb-3"
+        name="difficulty"
+    >
+        <option {% if trek.difficulty == "Easy" %}selected{% endif %}>
+            Easy
+        </option>
+
+        <option {% if trek.difficulty == "Moderate" %}selected{% endif %}>
+            Moderate
+        </option>
+
+        <option {% if trek.difficulty == "Hard" %}selected{% endif %}>
+            Hard
+        </option>
+    </select>
+
+    <input
+        class="form-control mb-3"
+        type="number"
+        name="duration"
+        value="{{ trek.duration }}"
+    >
+
+    <input
+        class="form-control mb-3"
+        type="number"
+        name="slots"
+        value="{{ trek.slots }}"
+    >
+
+    <input
+        class="form-control mb-3"
+        type="date"
+        name="start_date"
+        value="{{ trek.start_date }}"
+    >
+
+    <input
+        class="form-control mb-3"
+        type="date"
+        name="end_date"
+        value="{{ trek.end_date }}"
+    >
+
+    <select
+        class="form-select mb-3"
+        name="status"
+    >
+        <option {% if trek.status == "Open" %}selected{% endif %}>
+            Open
+        </option>
+
+        <option {% if trek.status == "Closed" %}selected{% endif %}>
+            Closed
+        </option>
+
+        <option {% if trek.status == "Completed" %}selected{% endif %}>
+            Completed
+        </option>
+    </select>
+
+    <button class="btn btn-success">
+        Update Trek
+    </button>
+
+</form>
+
+{% endblock %}

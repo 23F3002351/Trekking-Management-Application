@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>User Dashboard</h2>
+
+<form method="GET">
+
+<div class="row mb-3">
+
+<div class="col">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="Search Location">
+
+</div>
+
+<div class="col">
+
+<select
+name="difficulty"
+class="form-select">
+
+<option>All</option>
+<option>Easy</option>
+<option>Moderate</option>
+<option>Hard</option>
+
+</select>
+
+</div>
+
+<div class="col">
+
+<button class="btn btn-primary">
+
+Search
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Name</th>
+
+<th>Location</th>
+
+<th>Difficulty</th>
+
+<th>Duration</th>
+
+<th>Slots</th>
+
+<th>Book</th>
+
+</tr>
+
+{% for trek in treks %}
+
+<tr>
+
+<td>{{ trek.name }}</td>
+
+<td>{{ trek.location }}</td>
+
+<td>{{ trek.difficulty }}</td>
+
+<td>{{ trek.duration }}</td>
+
+<td>{{ trek.slots }}</td>
+
+<td>
+
+<a
+href="/book/{{ trek.id }}"
+class="btn btn-success btn-sm">
+
+Book
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a
+href="/history"
+class="btn btn-info">
+
+Booking History
+
+<a href="/profile" class="btn btn-info">
+    Edit Profile
+</a>
+</a>
+
+{% endblock %}
+

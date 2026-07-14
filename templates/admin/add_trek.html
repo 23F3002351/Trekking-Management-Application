@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Add Trek</h2>
+
+<form method="POST">
+
+    <input
+        class="form-control mb-3"
+        type="text"
+        name="name"
+        placeholder="Trek Name"
+    >
+
+    <input
+        class="form-control mb-3"
+        type="text"
+        name="location"
+        placeholder="Location"
+    >
+
+    <select
+        class="form-select mb-3"
+        name="difficulty"
+    >
+        <option>Easy</option>
+        <option>Moderate</option>
+        <option>Hard</option>
+    </select>
+
+    <input
+        class="form-control mb-3"
+        type="number"
+        name="duration"
+        placeholder="Duration"
+    >
+
+    <input
+        class="form-control mb-3"
+        type="number"
+        name="slots"
+        placeholder="Slots"
+    >
+
+    <input
+        class="form-control mb-3"
+        type="date"
+        name="start_date"
+    >
+
+    <input
+        class="form-control mb-3"
+        type="date"
+        name="end_date"
+    >
+
+    <button class="btn btn-success">
+        Save Trek
+    </button>
+
+</form>
+
+{% endblock %}

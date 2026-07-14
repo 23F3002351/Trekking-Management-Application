@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ trek.name }} Participants</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>User</th>
+
+<th>Booking Date</th>
+
+<th>Status</th>
+
+</tr>
+
+{% for booking in bookings %}
+
+<tr>
+
+<td>{{ booking.user.name }}</td>
+
+<td>{{ booking.booking_date }}</td>
+
+<td>{{ booking.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a href="/staff"
+class="btn btn-secondary">
+
+Back
+
+</a>
+
+{% endblock %}

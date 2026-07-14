@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>All Treks</h2>
+
+<form method="GET" class="mb-3">
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search Trek"
+            >
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary">
+                Search
+            </button>
+        </div>
+
+        <div class="col-md-4 text-end">
+            <a
+                href="/add_trek"
+                class="btn btn-success"
+            >
+                Add Trek
+            </a>
+        </div>
+
+    </div>
+
+</form>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Difficulty</th>
+            <th>Slots</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for trek in treks %}
+
+        <tr>
+            <td>{{ trek.id }}</td>
+            <td>{{ trek.name }}</td>
+            <td>{{ trek.location }}</td>
+            <td>{{ trek.difficulty }}</td>
+            <td>{{ trek.slots }}</td>
+            <td>{{ trek.status }}</td>
+
+            <td>
+
+                <a
+                    href="/edit_trek/{{ trek.id }}"
+                    class="btn btn-warning btn-sm"
+                >
+                    Edit
+                </a>
+
+                <a
+                    href="/delete_trek/{{ trek.id }}"
+                    class="btn btn-danger btn-sm"
+                >
+                    Delete
+                </a>
+
+                <a
+                    href="/assign_staff/{{ trek.id }}"
+                    class="btn btn-info btn-sm"
+                >
+                    Assign
+                </a>
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

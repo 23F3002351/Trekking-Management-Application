@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Bookings</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Trek</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+
+    {% for booking in bookings %}
+
+    <tr>
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.user.name }}</td>
+        <td>{{ booking.trek.name }}</td>
+        <td>{{ booking.booking_date }}</td>
+        <td>{{ booking.status }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
+

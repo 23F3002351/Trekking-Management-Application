@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Admin Dashboard
+</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Total Treks</h5>
+                <h2>{{ total_treks }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Total Users</h5>
+                <h2>{{ total_users }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Total Staff</h5>
+                <h2>{{ total_staff }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Total Bookings</h5>
+                <h2>{{ total_bookings }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<a href="/add_trek" class="btn btn-success">
+    Add Trek
+</a>
+
+<a href="/staffs" class="btn btn-primary">
+    Manage Staff
+</a>
+
+<a href="/users" class="btn btn-warning">
+    Manage Users
+</a>
+
+<a href="/bookings" class="btn btn-info">
+    Bookings
+</a>
+
+<a href="/treks" class="btn btn-dark">
+    Manage Treks
+</a>
+
+
+
+{% endblock %}
